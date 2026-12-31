@@ -1,0 +1,213 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-in for A1.panel_prod_details (panel purchases joined to product brand) */
+5          data rfm1;
+6          infile datalines;
+7          input panid week dollars L5 &$20.;
+8          datalines;
+63         ;
+64         run;
+
+NOTE: The data set WORK.RFM1 has 54 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+65
+66
+67         proc sql;
+68         create table rfm_colgate as select * from rfm1
+69         where (L5 Like '%COLGATE%');quit;
+NOTE: Table WORK.RFM_COLGATE created, with 54 rows and 4 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+70
+71         PROC SQL;
+72         CREATE TABLE RFM_data
+73         AS
+74         (
+75         SELECT PANID, MAX(WEEK) AS Rec, COUNT(WEEK) AS Freq, SUM(DOLLARS) AS Mon
+76         FROM rfm_colgate
+77         GROUP BY PANID
+78         );
+NOTE: Table WORK.RFM_DATA created, with 30 rows and 4 columns.
+79         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+80
+81         proc sort data= RFM_data out=RFM_out;
+82         by DESCENDING Rec;
+83         run;
+NOTE: There were 30 observations read from the data set WORK.RFM_DATA.
+NOTE: The data set WORK.RFM_OUT has 30 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+84         proc print data = rfm_out(obs=10);run;
+
+NOTE: There were 10 observations read from the data set WORK.RFM_OUT.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+85
+86         PROC RANK DATA=RFM_out out=RFM_r ties=low groups=4;
+87         var Rec;
+88         ranks R;
+89         run;
+
+NOTE: There were 30 observations read from the data set WORK.RFM_OUT.
+NOTE: The data set WORK.RFM_R has 30 observations and 5 variables.
+NOTE: PROCEDURE RANK used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+90
+91         proc print data = rfm_r(obs=10);run;
+
+NOTE: There were 10 observations read from the data set WORK.RFM_R.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+92
+93         PROC RANK DATA=RFM_r out=RFM_rf ties=low groups=4;
+94         var Freq;
+95         ranks F;
+96         run;
+
+NOTE: There were 30 observations read from the data set WORK.RFM_R.
+NOTE: The data set WORK.RFM_RF has 30 observations and 6 variables.
+NOTE: PROCEDURE RANK used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+97
+98         proc print data = rfm_rf(obs=10);run;
+
+NOTE: There were 10 observations read from the data set WORK.RFM_RF.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+99
+100        PROC RANK DATA=RFM_rf out=RFM_rfm ties=low groups=4;
+101        var Mon;
+102        ranks M;
+103        run;
+
+NOTE: There were 30 observations read from the data set WORK.RFM_RF.
+NOTE: The data set WORK.RFM_RFM has 30 observations and 7 variables.
+NOTE: PROCEDURE RANK used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+104
+105        proc print data = rfm_rfm(obs=10);run;
+
+NOTE: There were 10 observations read from the data set WORK.RFM_RFM.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+106
+107        PROC CORR DATA = rfm_rfm;
+108        VAR R F M; run;
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+109
+110        data RFMX;
+111        set RFM_rfm;
+112        R+1;
+113        M+1;
+114        RFMScore=cats(of R M);
+115        run;
+
+NOTE: There were 30 observations read from the data set WORK.RFM_RFM.
+NOTE: The data set WORK.RFMX has 30 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+116
+117        DATA groups; SET RFMx;
+118        IF  RFMScore = 44 THEN groups = "Best Customers";
+119        IF  (R= 4) AND (1 <= M <= 3 ) THEN groups = "Potential Loyals";
+120        IF  (R = 3) AND (M = 4 ) THEN groups = "Big Spenders";
+121        IF  (R = 3) AND (1 <= M <= 3 ) THEN groups = "At risk";
+122        IF  (R = 2) AND (3 <= M <= 4 ) THEN groups = "At risk";
+123        IF  (R = 2) AND (1 <= M <= 2 ) THEN groups = "Potential Loyals";
+124        IF  (R = 1) AND (M = 4 ) THEN groups = "Potential Loyals";
+125        IF  (R = 1) AND (1 <= M <= 3 ) THEN groups = "Lost and Non monetary";
+126        RUN;
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      118:5
+
+NOTE: There were 30 observations read from the data set WORK.RFMX.
+NOTE: The data set WORK.GROUPS has 30 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+127
+128        proc print data = groups(obs = 10);run;
+
+NOTE: There were 10 observations read from the data set WORK.GROUPS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+129
+130        proc means data = groups;
+131          class groups;
+132          var M;
+133          output out=bucketsummary;
+134        run;
+NOTE: There were 30 observations read from the data set WORK.GROUPS.
+NOTE: The data set WORK.BUCKETSUMMARY has 30 observations and 5 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+135
+136        proc freq data = groups;run;
+NOTE: There were 30 observations read from the data set WORK.GROUPS.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+137
+138        proc gchart data = groups;
+139        pie groups/percent = arrow;run;
+140
+NOTE: PROCEDURE GCHART used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+

@@ -1,0 +1,172 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-in for the sales_data table produced by the store/product joins earlier in Project.sas */
+5          data sales_data;
+6          input IRI_KEY WEEK UNITS DOLLARS F :$4. D PR L5 :$12. brand :$8. COLUPC;
+7          L4 = 'BRUSH';
+8          DOLLARS_PER_UNIT = DOLLARS/UNITS;
+9          disp = (D in (1,2));
+10         Feature = (F ne 'NONE');
+11         datalines;
+92         ;
+93         run;
+
+NOTE: The data set WORK.SALES_DATA has 80 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+94
+95         proc sql;
+96         create table sales_data1 as
+97         select a.*, b.tot_units from sales_data a
+98         inner join (select IRI_KEY, week, brand,sum(UNITS) as tot_units
+99         			from sales_data group by IRI_KEY, week, brand) b on a.IRI_KEY = b.IRI_KEY
+100        			and a.week = b.week and a.brand = b.brand;
+NOTE: Table WORK.SALES_DATA1 created, with 80 rows and 15 columns.
+101        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+102
+103        data sales_data1;
+104        retain IRI_KEY week brand L4 L5 COLUPC DOLLARS_PER_UNIT price_wt units tot_units PR PR_wt D disp_wt F Feature Feature_wt;
+105        set sales_data1;
+106        format PR_wt 4.2 disp_wt 4.2 Feature_wt 4.2 DOLLARS_PER_UNIT 4.2 price_wt 4.2;
+107        price_wt = DOLLARS_PER_UNIT*units/tot_units;
+108        PR_wt = PR*units/tot_units;
+109        disp_wt = disp*units/tot_units;
+110        Feature_wt = Feature*units/tot_units;
+111        run;
+
+NOTE: There were 80 observations read from the data set WORK.SALES_DATA1.
+NOTE: The data set WORK.SALES_DATA1 has 80 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+112
+113        proc sql;
+114        create table sales_brandwise as
+115        select IRI_KEY, week, brand,
+116        sum(price_wt) as tot_price_wt,
+117        sum(PR_wt) as tot_PR_wt,
+118        sum(disp_wt) as tot_disp_wt,
+119        sum(Feature_wt) as tot_Feature_wt
+120        from sales_data1
+121        group by IRI_KEY, week, brand
+122        order by IRI_KEY, week, brand;
+NOTE: Table WORK.SALES_BRANDWISE created, with 40 rows and 7 columns.
+123        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+124
+125        proc sql;
+126        create table iri_lt4_brands as
+127        select iri_key, week, count(*) as cnt from sales_brandwise group by iri_key, week having cnt < 4;
+NOTE: Table WORK.IRI_LT4_BRANDS created, with 0 rows and 3 columns.
+128        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+129
+130        proc sql;
+131        create table iri_weeks as
+132        select distinct iri_key, week from sales_brandwise where iri_key not in (select distinct iri_key from iri_lt4_brands)
+133        order by iri_key, week;
+NOTE: Table WORK.IRI_WEEKS created, with 10 rows and 2 columns.
+134        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+135
+136        data iri_weeks;
+137        set iri_weeks;
+138        retain week1;
+139        by IRI_KEY;
+140        id = 1;
+141        if first.IRI_KEY then do;
+142        	week1 = 0;
+143        	id = 0;
+144        end;
+145        diff= week - week1;
+146        week1 = week;
+147        run;
+
+NOTE: There were 10 observations read from the data set WORK.IRI_WEEKS.
+NOTE: The data set WORK.IRI_WEEKS has 10 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+148
+149        proc sql;
+150        create table iri_allweek as
+151        select IRI_KEY, sum(diff) as sum, count(distinct week) as cnt from iri_weeks where id =1
+152        group by 1;
+NOTE: Table WORK.IRI_ALLWEEK created, with 2 rows and 3 columns.
+153        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+154
+155        data iri_allweek;
+156        set iri_allweek;
+157        miss = (sum=cnt);
+158        run;
+
+NOTE: There were 2 observations read from the data set WORK.IRI_ALLWEEK.
+NOTE: The data set WORK.IRI_ALLWEEK has 2 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+159
+160        proc sql;
+161        create table sales_brandwise_allweek as
+162        select * from sales_brandwise where IRI_KEY in (select distinct IRI_KEY from iri_allweek where miss=1)
+163        order by IRI_KEY, week ;
+NOTE: Table WORK.SALES_BRANDWISE_ALLWEEK created, with 40 rows and 7 columns.
+164        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+165
+166
+167        data brand1 brand2 brand3 brand4;
+168        set sales_brandwise_allweek;
+169        if brand = 'COLGATE' then output brand1;
+170        else if brand = 'ORAL-B' then output brand2;
+171        else if brand = 'REACH' then output brand3;
+172        else output brand4;
+173        run;
+
+NOTE: There were 40 observations read from the data set WORK.SALES_BRANDWISE_ALLWEEK.
+NOTE: The data set WORK.BRAND1 has 10 observations and 7 variables.
+NOTE: The data set WORK.BRAND2 has 10 observations and 7 variables.
+NOTE: The data set WORK.BRAND3 has 10 observations and 7 variables.
+NOTE: The data set WORK.BRAND4 has 10 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+

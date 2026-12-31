@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-31T09:07:36.518523Z",
+  "_captured_run_id": "r_171d1e42cdd041798543053824e0cbda",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.RFM1 has 54 observations and 4 variables.",
+    "NOTE: Table WORK.RFM_COLGATE created, with 54 rows and 4 columns.",
+    "NOTE: Table WORK.RFM_DATA created, with 30 rows and 4 columns.",
+    "NOTE: There were 30 observations read from the data set WORK.RFM_DATA."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

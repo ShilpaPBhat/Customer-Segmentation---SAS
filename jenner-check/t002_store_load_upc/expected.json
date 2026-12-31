@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-31T09:07:38.891354Z",
+  "_captured_run_id": "r_3feea3755f8e44ecb85bcbcc831b2fae",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.GROC_STORE has 8 observations and 16 variables.",
+    "NOTE: There were 8 observations read from the data set WORK.GROC_STORE.",
+    "NOTE: The data set WORK.DRUG_STORE has 8 observations and 16 variables.",
+    "NOTE: There were 8 observations read from the data set WORK.DRUG_STORE."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
