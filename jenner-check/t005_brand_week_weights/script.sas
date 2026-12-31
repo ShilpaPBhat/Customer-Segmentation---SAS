@@ -1,0 +1,170 @@
+/* stand-in for the sales_data table produced by the store/product joins earlier in Project.sas */
+data sales_data;
+input IRI_KEY WEEK UNITS DOLLARS F :$4. D PR L5 :$12. brand :$8. COLUPC;
+L4 = 'BRUSH';
+DOLLARS_PER_UNIT = DOLLARS/UNITS;
+disp = (D in (1,2));
+Feature = (F ne 'NONE');
+datalines;
+3001 1114 8 106.14 NONE 2 0 COLGATE COLGATE 5000
+3001 1114 6 110.78 NONE 1 0 COLGATE COLGATE 5001
+3001 1114 7 53.92 A 2 1 ORAL_B ORAL-B 5010
+3001 1114 3 21.71 NONE 0 0 ORAL_B ORAL-B 5011
+3001 1114 7 41.43 NONE 2 0 REACH REACH 5020
+3001 1114 7 33.41 NONE 1 1 REACH REACH 5021
+3001 1114 6 19.20 NONE 1 0 SONICARE OTHER 5030
+3001 1114 7 119.97 NONE 1 0 SONICARE OTHER 5031
+3001 1115 1 5.76 NONE 0 1 COLGATE COLGATE 5000
+3001 1115 1 4.13 NONE 2 0 COLGATE COLGATE 5001
+3001 1115 8 159.37 A 0 1 ORAL_B ORAL-B 5010
+3001 1115 4 18.80 NONE 0 0 ORAL_B ORAL-B 5011
+3001 1115 1 10.56 NONE 2 1 REACH REACH 5020
+3001 1115 1 5.87 A 0 0 REACH REACH 5021
+3001 1115 9 33.62 NONE 1 0 SONICARE OTHER 5030
+3001 1115 6 97.26 NONE 2 0 SONICARE OTHER 5031
+3001 1116 7 84.00 NONE 0 0 COLGATE COLGATE 5000
+3001 1116 8 82.60 NONE 1 1 COLGATE COLGATE 5001
+3001 1116 2 37.57 NONE 1 1 ORAL_B ORAL-B 5010
+3001 1116 8 109.68 NONE 2 0 ORAL_B ORAL-B 5011
+3001 1116 7 63.67 A 2 1 REACH REACH 5020
+3001 1116 9 118.25 A 0 1 REACH REACH 5021
+3001 1116 1 3.94 NONE 1 0 SONICARE OTHER 5030
+3001 1116 2 12.02 NONE 1 0 SONICARE OTHER 5031
+3001 1117 7 81.28 A 1 0 COLGATE COLGATE 5000
+3001 1117 8 154.22 NONE 2 1 COLGATE COLGATE 5001
+3001 1117 2 8.84 NONE 2 1 ORAL_B ORAL-B 5010
+3001 1117 3 32.32 A 1 0 ORAL_B ORAL-B 5011
+3001 1117 1 10.53 NONE 2 0 REACH REACH 5020
+3001 1117 3 29.58 NONE 0 1 REACH REACH 5021
+3001 1117 8 164.47 A 0 0 SONICARE OTHER 5030
+3001 1117 9 158.34 A 2 0 SONICARE OTHER 5031
+3001 1118 1 20.99 A 2 1 COLGATE COLGATE 5000
+3001 1118 9 166.83 NONE 2 1 COLGATE COLGATE 5001
+3001 1118 2 19.44 NONE 0 1 ORAL_B ORAL-B 5010
+3001 1118 8 27.92 NONE 2 0 ORAL_B ORAL-B 5011
+3001 1118 6 59.27 NONE 1 1 REACH REACH 5020
+3001 1118 4 14.49 NONE 2 0 REACH REACH 5021
+3001 1118 7 109.12 NONE 0 0 SONICARE OTHER 5030
+3001 1118 3 12.19 A 2 1 SONICARE OTHER 5031
+3002 1114 9 175.27 NONE 1 0 COLGATE COLGATE 5000
+3002 1114 6 14.78 A 2 0 COLGATE COLGATE 5001
+3002 1114 7 124.83 NONE 1 0 ORAL_B ORAL-B 5010
+3002 1114 8 49.54 NONE 0 0 ORAL_B ORAL-B 5011
+3002 1114 1 5.07 NONE 1 0 REACH REACH 5020
+3002 1114 1 16.63 NONE 1 0 REACH REACH 5021
+3002 1114 4 9.03 NONE 0 1 SONICARE OTHER 5030
+3002 1114 5 14.80 A 0 1 SONICARE OTHER 5031
+3002 1115 8 100.84 NONE 2 0 COLGATE COLGATE 5000
+3002 1115 5 31.50 NONE 1 1 COLGATE COLGATE 5001
+3002 1115 1 11.97 NONE 0 1 ORAL_B ORAL-B 5010
+3002 1115 8 75.33 A 1 1 ORAL_B ORAL-B 5011
+3002 1115 7 106.46 A 1 1 REACH REACH 5020
+3002 1115 8 163.65 A 0 1 REACH REACH 5021
+3002 1115 7 23.28 NONE 1 0 SONICARE OTHER 5030
+3002 1115 4 34.85 NONE 2 0 SONICARE OTHER 5031
+3002 1116 6 101.77 A 0 1 COLGATE COLGATE 5000
+3002 1116 2 5.34 A 1 0 COLGATE COLGATE 5001
+3002 1116 6 111.01 A 2 0 ORAL_B ORAL-B 5010
+3002 1116 5 96.03 NONE 0 1 ORAL_B ORAL-B 5011
+3002 1116 1 4.15 NONE 2 0 REACH REACH 5020
+3002 1116 9 131.84 A 1 0 REACH REACH 5021
+3002 1116 9 120.23 A 0 1 SONICARE OTHER 5030
+3002 1116 7 141.28 NONE 2 0 SONICARE OTHER 5031
+3002 1117 1 11.68 NONE 1 1 COLGATE COLGATE 5000
+3002 1117 9 143.17 NONE 1 1 COLGATE COLGATE 5001
+3002 1117 3 55.35 NONE 0 1 ORAL_B ORAL-B 5010
+3002 1117 3 41.23 NONE 2 1 ORAL_B ORAL-B 5011
+3002 1117 6 15.47 NONE 1 0 REACH REACH 5020
+3002 1117 6 52.49 NONE 1 0 REACH REACH 5021
+3002 1117 9 79.55 A 0 0 SONICARE OTHER 5030
+3002 1117 6 104.23 A 1 1 SONICARE OTHER 5031
+3002 1118 7 59.89 NONE 2 0 COLGATE COLGATE 5000
+3002 1118 6 65.33 A 2 0 COLGATE COLGATE 5001
+3002 1118 9 26.40 A 2 0 ORAL_B ORAL-B 5010
+3002 1118 3 6.17 NONE 2 1 ORAL_B ORAL-B 5011
+3002 1118 5 31.65 A 0 0 REACH REACH 5020
+3002 1118 7 66.18 NONE 1 0 REACH REACH 5021
+3002 1118 3 62.13 A 2 0 SONICARE OTHER 5030
+3002 1118 7 27.72 A 0 1 SONICARE OTHER 5031
+;
+run;
+
+proc sql;
+create table sales_data1 as
+select a.*, b.tot_units from sales_data a 
+inner join (select IRI_KEY, week, brand,sum(UNITS) as tot_units
+			from sales_data group by IRI_KEY, week, brand) b on a.IRI_KEY = b.IRI_KEY 
+			and a.week = b.week and a.brand = b.brand;
+quit;
+
+data sales_data1;
+retain IRI_KEY week brand L4 L5 COLUPC DOLLARS_PER_UNIT price_wt units tot_units PR PR_wt D disp_wt F Feature Feature_wt;
+set sales_data1;
+format PR_wt 4.2 disp_wt 4.2 Feature_wt 4.2 DOLLARS_PER_UNIT 4.2 price_wt 4.2;
+price_wt = DOLLARS_PER_UNIT*units/tot_units;
+PR_wt = PR*units/tot_units;
+disp_wt = disp*units/tot_units;
+Feature_wt = Feature*units/tot_units;
+run;
+
+proc sql;
+create table sales_brandwise as
+select IRI_KEY, week, brand,
+sum(price_wt) as tot_price_wt,
+sum(PR_wt) as tot_PR_wt, 
+sum(disp_wt) as tot_disp_wt, 
+sum(Feature_wt) as tot_Feature_wt
+from sales_data1
+group by IRI_KEY, week, brand
+order by IRI_KEY, week, brand;
+quit;
+
+proc sql;
+create table iri_lt4_brands as 
+select iri_key, week, count(*) as cnt from sales_brandwise group by iri_key, week having cnt < 4;
+quit;
+
+proc sql;
+create table iri_weeks as 
+select distinct iri_key, week from sales_brandwise where iri_key not in (select distinct iri_key from iri_lt4_brands)
+order by iri_key, week;
+quit;
+
+data iri_weeks;
+set iri_weeks;
+retain week1;
+by IRI_KEY;
+id = 1;
+if first.IRI_KEY then do;
+	week1 = 0;
+	id = 0;
+end;
+diff= week - week1;
+week1 = week;
+run;
+
+proc sql;
+create table iri_allweek as
+select IRI_KEY, sum(diff) as sum, count(distinct week) as cnt from iri_weeks where id =1
+group by 1;
+quit;
+
+data iri_allweek;
+set iri_allweek;
+miss = (sum=cnt);
+run;
+
+proc sql;
+create table sales_brandwise_allweek as
+select * from sales_brandwise where IRI_KEY in (select distinct IRI_KEY from iri_allweek where miss=1)
+order by IRI_KEY, week ;
+quit;
+
+
+data brand1 brand2 brand3 brand4;
+set sales_brandwise_allweek;
+if brand = 'COLGATE' then output brand1;
+else if brand = 'ORAL-B' then output brand2;
+else if brand = 'REACH' then output brand3;
+else output brand4;
+run;

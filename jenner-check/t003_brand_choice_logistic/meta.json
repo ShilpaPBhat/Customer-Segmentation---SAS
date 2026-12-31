@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_brand_choice_logistic",
+  "source_file": "data_code_report/Project.sas",
+  "source_blob_sha": "0e2a57d687bd06ceda16e0eb6f5557f00c2017c1",
+  "source_commit": "54eac7234baaebad699a1627e6911b687b69d1dc",
+  "notes": "Brand-choice PROC LOGISTIC (glogit, expb, clodds=PL). Mock brand_choice_store_features with 90 rows stands in for the upstream join."
+}

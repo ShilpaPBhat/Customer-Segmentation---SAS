@@ -1,0 +1,33 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-in for the brand_choice_store_features table built from panel purchases and store features */
+5          data brand_choice_store_features;
+6          input brand :$8. disp_wt_brand1-disp_wt_brand4 Feature_wt_brand1-Feature_wt_brand4 PR_wt_brand1-PR_wt_brand4;
+7          datalines;
+98         ;
+99         run;
+
+NOTE: The data set WORK.BRAND_CHOICE_STORE_FEATURES has 90 observations and 13 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+100
+101        proc logistic data=brand_choice_store_features;
+102        class brand (ref= 'COLGATE');
+103        model brand = disp_wt_brand1 disp_wt_brand2 disp_wt_brand3 disp_wt_brand4
+104        				Feature_wt_brand1 Feature_wt_brand2 Feature_wt_brand3 Feature_wt_brand4
+105        				PR_wt_brand1 PR_wt_brand2 PR_wt_brand3 PR_wt_brand4
+106        				/ link = glogit expb clodds=PL;
+107        run;
+NOTE: PROC LOGISTIC is fitting the generalized logit model. The logits modeled contrast each response category against the reference category (brand='REACH').
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: There were 90 observations read from the data set WORK.BRAND_CHOICE_STORE_FEATURES.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.09 seconds
+      
+

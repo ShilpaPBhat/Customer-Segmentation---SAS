@@ -1,0 +1,79 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data groc_store;
+5          infile datalines firstobs = 2;
+6          input IRI_KEY WEEK SY$ GE$ VEND$ ITEM$ UNITS DOLLARS F$ D PR;
+7          if length(SY) = 1 then SY_D = cats('0',SY);else SY_D = SY;
+8          if length(GE) = 1 then GE_D = cats('0',GE);else GE_D = GE;
+9          if length(VEND) = 3 then VEND_D = cats('00',VEND);else VEND_D = VEND;
+10         if length(ITEM) = 1 then ITEM_D = cats('0000',ITEM);
+11         else if length(ITEM) = 2 then ITEM_D = cats('000',ITEM);
+12         else if length(ITEM) = 3 then ITEM_D = cats('00',ITEM);
+13         else if length(ITEM) = 4 then ITEM_D = cats('0',ITEM);else ITEM_D = ITEM;
+14         UPC = cats(SY_D,'-',GE_D,'-',VEND_D,'-',ITEM_D);
+15         datalines;
+25         ;
+26         run;
+
+NOTE: The data set WORK.GROC_STORE has 8 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+27
+28         proc print data = groc_store(obs=30);run;
+
+NOTE: There were 8 observations read from the data set WORK.GROC_STORE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+29
+30         data drug_store;
+31         infile datalines firstobs = 2;
+32         input IRI_KEY WEEK SY$ GE$ VEND$ ITEM$ UNITS DOLLARS F$ D PR;
+33         if length(SY) = 1 then SY_D = cats('0',SY);else SY_D = SY;
+34         if length(GE) = 1 then GE_D = cats('0',GE);else GE_D = GE;
+35         if length(VEND) = 3 then VEND_D = cats('00',VEND);else VEND_D = VEND;
+36         if length(ITEM) = 1 then ITEM_D = cats('0000',ITEM);
+37         else if length(ITEM) = 2 then ITEM_D = cats('000',ITEM);
+38         else if length(ITEM) = 3 then ITEM_D = cats('00',ITEM);
+39         else if length(ITEM) = 4 then ITEM_D = cats('0',ITEM);else ITEM_D = ITEM;
+40         UPC = cats(SY_D,'-',GE_D,'-',VEND_D,'-',ITEM_D);
+41         datalines;
+51         ;
+52         run;
+
+NOTE: The data set WORK.DRUG_STORE has 8 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+53
+54         proc print data = drug_store(obs=30);run;
+
+NOTE: There were 8 observations read from the data set WORK.DRUG_STORE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+55
+56         data store_data;
+57         set drug_store
+58         	groc_store;
+59         run;
+
+NOTE: There were 8 observations read from the data set WORK.DRUG_STORE.
+NOTE: There were 8 observations read from the data set WORK.GROC_STORE.
+NOTE: The data set WORK.STORE_DATA has 16 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+

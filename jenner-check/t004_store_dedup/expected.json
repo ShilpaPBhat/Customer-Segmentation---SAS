@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-31T09:07:43.285428Z",
+  "_captured_run_id": "r_aeec5b935d5541cab158234885057be1",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.DELIVERYSTORE has 9 observations and 7 variables.",
+    "NOTE: There were 9 observations read from the data set WORK.DELIVERYSTORE.",
+    "NOTE: 2 duplicate observations were output to DUPOUT dataset.",
+    "NOTE: The data set WORK.DELIVERYSTORE has 7 observations and 7 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

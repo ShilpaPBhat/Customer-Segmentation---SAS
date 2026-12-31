@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_rfm_segments",
+  "source_file": "data_code_report/Project.sas",
+  "source_blob_sha": "0e2a57d687bd06ceda16e0eb6f5557f00c2017c1",
+  "source_commit": "54eac7234baaebad699a1627e6911b687b69d1dc",
+  "notes": "RFM segmentation (PROC SQL, RANK x3, CORR, segment rules, MEANS, FREQ, GCHART). Mock panel purchases stand in for A1.panel_prod_details; libname line dropped."
+}

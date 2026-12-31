@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-31T09:07:41.099410Z",
+  "_captured_run_id": "r_899db44734b2468aaddbb483f00f8ec2",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.BRAND_CHOICE_STORE_FEATURES has 90 observations and 13 variables.",
+    "NOTE: PROC LOGISTIC is fitting the generalized logit model. The logits modeled contrast each response category against the reference category (brand='REACH').",
+    "NOTE: There were 90 observations read from the data set WORK.BRAND_CHOICE_STORE_FEATURES."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

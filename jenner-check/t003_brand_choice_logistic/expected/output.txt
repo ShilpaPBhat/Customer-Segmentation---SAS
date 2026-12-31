@@ -1,0 +1,126 @@
+                                                   The Jenner System             09:07 Thursday, December 31, 2026     1
+
+                                                 The LOGISTIC Procedure
+
+                                                   Model Information                     
+
+                              Data Set                   WORK.BRAND_CHOICE_STORE_FEATURES
+                              Response Variable          brand                           
+                              Number of Response Levels  3                               
+                              Model                      generalized logit               
+                              Optimization Technique     Newton-Raphson                  
+
+
+                                           Number of Observations Read     90
+                                           Number of Observations Used     90
+
+
+                                                   Response Profile      
+
+                                              Ordered               Total
+                                                Value  brand    Frequency
+
+                                                    1  COLGATE         22
+                                                    2  ORAL-B          37
+                                                    3  REACH           31
+
+                              Logits modeled use brand='REACH' as the reference category.
+
+
+                                                Class Level Information   
+
+                                                                 Design
+                                              Class  Value     Variables
+                                              -----  -------  -----  -----
+                                              brand  COLGATE     -1     -1
+                                                     ORAL-B       1      0
+                                                     REACH        0      1
+
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                  Model Fit Statistics      
+
+                                                                   Intercept
+                                                       Intercept         and
+                                            Criterion       Only  Covariates
+                                            ---------  ---------  ----------
+                                            AIC          197.845     216.954
+                                            SC           202.844     281.949
+                                            -2 Log L     193.845     164.954
+
+
+                                        Testing Global Null Hypothesis: BETA=0     
+
+                                    Test              Chi-Square     DF  Pr > ChiSq
+                                    ----------------  ----------  -----  ----------
+                                    Likelihood Ratio     28.8911     24      0.2243
+                                    Score                25.9652     24      0.3549
+                                    Wald                 21.4102     24      0.6144
+
+
+                                       Analysis of Maximum Likelihood Estimates                        
+
+                                                             Standard        Wald                      
+                Parameter          brand       DF  Estimate     Error  Chi-Square  Pr > ChiSq  Exp(Est)
+                -----------------  -------  -----  --------  --------  ----------  ----------  --------
+                Intercept          COLGATE      1    2.5922    1.9582      1.7523      0.1856    13.359
+                Intercept          ORAL-B       1    2.3433    1.7648      1.7632      0.1842    10.416
+                disp_wt_brand1     COLGATE      1    0.1774    1.0737      0.0273      0.8687     1.194
+                disp_wt_brand1     ORAL-B       1    0.6756    0.9888      0.4668      0.4944     1.965
+                disp_wt_brand2     COLGATE      1   -0.1254    1.1250      0.0124      0.9113     0.882
+                disp_wt_brand2     ORAL-B       1   -0.8515    1.0286      0.6852      0.4078     0.427
+                disp_wt_brand3     COLGATE      1   -0.9260    1.1534      0.6445      0.4221     0.396
+                disp_wt_brand3     ORAL-B       1   -0.5978    1.0482      0.3253      0.5684     0.550
+                disp_wt_brand4     COLGATE      1   -1.6600    1.2097      1.8829      0.1700     0.190
+                disp_wt_brand4     ORAL-B       1   -2.1635    1.1249      3.6988      0.0545     0.115
+                Feature_wt_brand1  COLGATE      1   -1.1521    1.1040      1.0890      0.2967     0.316
+                Feature_wt_brand1  ORAL-B       1   -3.0473    1.1056      7.5964      0.0058     0.047
+                Feature_wt_brand2  COLGATE      1   -1.1497    1.1858      0.9401      0.3323     0.317
+                Feature_wt_brand2  ORAL-B       1   -2.0762    1.1087      3.5073      0.0611     0.125
+                Feature_wt_brand3  COLGATE      1   -0.0433    1.1762      0.0014      0.9706     0.958
+                Feature_wt_brand3  ORAL-B       1    0.7339    1.0809      0.4610      0.4972     2.083
+                Feature_wt_brand4  COLGATE      1   -0.4342    1.1066      0.1539      0.6948     0.648
+                Feature_wt_brand4  ORAL-B       1   -0.7594    1.0218      0.5523      0.4574     0.468
+                PR_wt_brand1       COLGATE      1    1.9770    1.1554      2.9279      0.0871     7.221
+                PR_wt_brand1       ORAL-B       1    1.3570    1.1068      1.5033      0.2202     3.885
+                PR_wt_brand2       COLGATE      1   -0.2872    1.0525      0.0745      0.7850     0.750
+                PR_wt_brand2       ORAL-B       1    0.8408    0.9872      0.7255      0.3943     2.318
+                PR_wt_brand3       COLGATE      1   -1.2198    1.1732      1.0810      0.2985     0.295
+                PR_wt_brand3       ORAL-B       1   -0.0608    1.0715      0.0032      0.9548     0.941
+                PR_wt_brand4       COLGATE      1   -0.8358    1.1230      0.5539      0.4567     0.434
+                PR_wt_brand4       ORAL-B       1    1.3151    1.0392      1.6016      0.2057     3.725
+
+
+                           Odds Ratio Estimates and Profile-Likelihood Confidence Intervals  
+
+                          Effect             brand      Unit  Estimate  95% Confidence Limits
+                          -----------------  -------  ------  --------  ---------  ----------
+                          disp_wt_brand1     COLGATE  1.0000     1.194      0.144      10.194
+                          disp_wt_brand1     ORAL-B   1.0000     1.965      0.288      14.496
+                          disp_wt_brand2     COLGATE  1.0000     0.882      0.094       8.116
+                          disp_wt_brand2     ORAL-B   1.0000     0.427      0.054       3.156
+                          disp_wt_brand3     COLGATE  1.0000     0.396      0.039       3.760
+                          disp_wt_brand3     ORAL-B   1.0000     0.550      0.067       4.266
+                          disp_wt_brand4     COLGATE  1.0000     0.190      0.016       1.937
+                          disp_wt_brand4     ORAL-B   1.0000     0.115      0.011       0.974
+                          Feature_wt_brand1  COLGATE  1.0000     0.316      0.033       2.663
+                          Feature_wt_brand1  ORAL-B   1.0000     0.047      0.005       0.372
+                          Feature_wt_brand2  COLGATE  1.0000     0.317      0.028       3.125
+                          Feature_wt_brand2  ORAL-B   1.0000     0.125      0.013       1.033
+                          Feature_wt_brand3  COLGATE  1.0000     0.958      0.093       9.815
+                          Feature_wt_brand3  ORAL-B   1.0000     2.083      0.251      18.155
+                          Feature_wt_brand4  COLGATE  1.0000     0.648      0.071       5.756
+                          Feature_wt_brand4  ORAL-B   1.0000     0.468      0.060       3.444
+                          PR_wt_brand1       COLGATE  1.0000     7.221      0.805      78.074
+                          PR_wt_brand1       ORAL-B   1.0000     3.885      0.468      37.833
+                          PR_wt_brand2       COLGATE  1.0000     0.750      0.092       5.929
+                          PR_wt_brand2       ORAL-B   1.0000     2.318      0.338      16.821
+                          PR_wt_brand3       COLGATE  1.0000     0.295      0.027       2.865
+                          PR_wt_brand3       ORAL-B   1.0000     0.941      0.112       7.798
+                          PR_wt_brand4       COLGATE  1.0000     0.434      0.045       3.867
+                          PR_wt_brand4       ORAL-B   1.0000     3.725      0.505      30.894
+
